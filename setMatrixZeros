@@ -1,0 +1,48 @@
+def setMatrixtoZeroes(nums):
+    rows=len(nums)
+    col=len(nums[0])
+    def row(i):
+        for j in range(col):
+            if nums[i][j]!=0:
+                nums[i][j]=-1
+    def cols(j):
+        for i in range(rows):
+            if nums[i][j]!=0:
+                nums[i][j]=-1
+    for i in range(rows):
+        for j in range(col):
+            if nums[i][j]==0:
+                row(i)
+                cols(j)
+    for i in range(rows):
+        for j in range(col):
+            if nums[i][j]==-1:
+                nums[i][j]=0
+    return nums
+nums=[
+    [0, 1, 0],
+    [1, 0, 1],
+    [0, 1, 0]]
+print(setMatrixtoZeroes(nums))
+#................
+def setMatrixtoZeroes(nums):
+    n=len(nums)
+    m=len(nums[0])
+    row=[0]*n
+    col=[0]*m
+    for i in range(n):
+        for j in range(m):
+            if nums[i][j]==0:
+                row[i]=1
+                col[j]=1
+    for i in range(n):
+        for j in range(m):
+            if row[i]==1 or col[j]==1:
+                nums[i][j]=0
+    return nums
+nums=[
+    [0, 1, 0],
+    [1, 0, 1],
+    [0, 1, 0]]
+print(setMatrixtoZeroes(nums))
+                
